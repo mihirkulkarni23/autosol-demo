@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Autosol Visual Mockup
 
-## Getting Started
+Modern, responsive redesign concept for Autosol.com demonstrating what's possible with contemporary e-commerce technology. Built as a **visual demonstration only**—not a full e-commerce implementation.
 
-First, run the development server:
+## Live Demo
+
+After deployment to Vercel, your live URL will be available in the Vercel dashboard (e.g. `https://autosol-demo.vercel.app`).
+
+## Tech Stack
+
+- **Framework:** Next.js 16 with App Router
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **Components:** shadcn-style UI (Radix primitives + CVA)
+- **Fonts:** Inter (body), Playfair Display (headlines)
+- **Icons:** Lucide React
+- **Deployment:** Vercel-ready
+
+## Key Features Demonstrated
+
+- Mobile-responsive design
+- Customer reviews with star ratings
+- Quick add / Add to cart CTAs
+- Category filtering and sort
+- Heritage-focused brand storytelling
+- Trust badges and email capture
+- Optimized images via `next/image` (placeholder images used; replace with real Autosol assets)
+
+## Pages Included
+
+1. **Homepage** (`/`) – Hero, trust bar, featured products, heritage section, testimonials, email capture
+2. **Category** (`/category/all-products`, `/category/metal-polish`, etc.) – Filters, sort, product grid
+3. **Product** (`/product/[id]`) – Gallery, info, trust badges, tabs, reviews, related products
+4. **About** (`/about`), **Contact** (`/contact`), **Cart** (`/cart`) – Stub pages for nav
+
+## Setup
 
 ```bash
+cd autosol-demo
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build & Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start   # test production locally
+```
 
-## Learn More
+Deploy to Vercel:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx vercel
+# or connect your repo in the Vercel dashboard
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/                  # App Router pages
+components/
+  layout/             # Header, Footer, AnnouncementBar
+  home/               # Hero, TrustBar, ProductGrid, Heritage, Testimonials, EmailCapture
+  category/           # BreadcrumbNav, FilterSidebar, SortDropdown, ProductCard
+  product/            # ProductGallery, ProductInfo, TrustBadges, ProductTabs, ReviewsSection, RelatedProducts
+  shared/             # StarRating
+  ui/                 # Button, Card, Badge, Input, Select, Tabs, Slider, Dialog, Separator
+lib/
+  mockData.ts         # Products and reviews (static mock)
+  utils.ts            # cn() for classnames
+```
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Uses **mock data** only; no backend or cart persistence.
+- Product images use [placehold.co](https://placehold.co) placeholders. Replace with real Autosol product images in `lib/mockData.ts` and add paths to `public/images/products/` or keep using optimized remote URLs.
+- For production, add real product images, connect to a CMS or API, and implement cart/checkout as needed.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Future Enhancements (Full Build)
+
+- Full product catalog and search
+- Shopping cart and checkout
+- Customer accounts
+- Admin dashboard
+- Email marketing integration
+- Analytics and A/B testing
+
+---
+
+**Built from CURSOR-INSTRUCTIONS.md – Autosol Next.js Visual Mockup**
